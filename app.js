@@ -120,6 +120,8 @@ app.use((req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () =>
+// Bind to loopback by default: nginx proxies to 127.0.0.1. Set HOST=0.0.0.0 to expose it.
+const HOST = process.env.HOST || "127.0.0.1";
+server.listen(PORT, HOST, () =>
   console.log(`Server running on http://localhost:${PORT}`),
 );
